@@ -9,7 +9,6 @@ window.addEventListener("load", function() {
 // 	console.log("Play Video");
 // });
 
-
 var slider = document.querySelector("#slider");
 const volume_Display = document.querySelector("#volume");
 var mute1 = document.querySelector("#mute"); 
@@ -33,6 +32,7 @@ faster.addEventListener("click", function () {video.playbackRate /= 0.9;console.
 
 var slower = document.querySelector("#slower"); slower.addEventListener("click", function () {video.playbackRate *= 0.9;
 console.log(video.playbackRate);});
+vintage.addEventListener("click", function () {video.classList.add("oldSchool");});
 
 mute1.addEventListener("click", function () {
 video.muted = !video.muted; if (video.muted) {mute1.textContent = "Unmute";} 
