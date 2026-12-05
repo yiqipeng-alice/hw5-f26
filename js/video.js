@@ -9,58 +9,39 @@ window.addEventListener("load", function() {
 // 	console.log("Play Video");
 // });
 
-video = document.querySelector("#player1");
-const slider = document.querySelector("#slider");
-const volume = document.querySelector("#volume");
-const mute = document.querySelector("#mute");
 
+var slider = document.querySelector("#slider");
+const volume_Display = document.querySelector("#volume");
+var mute1 = document.querySelector("#mute"); 
+
+video = document.querySelector("#player1");
 video.autoplay = false;
+
+
+document.querySelector("#play").addEventListener("click", function() {video.play(); volume_Display.textContent = Math.round(video.volume * 100) + "%";});
+
+document.querySelector("#pause").addEventListener("click", function () {video.pause();});
+
 video.loop = false;
 
-document.querySelector("#play").addEventListener("click", function () {
-    video.play();
-    volume.textContent = Math.round(video.volume * 100) + "%";});
+var vintage = document.querySelector("#vintage");
+var faster = document.querySelector("#faster");
+
+document.querySelector("#orig").addEventListener("click", function () {video.classList.remove("oldSchool");});
+
+faster.addEventListener("click", function () {video.playbackRate /= 0.9;console.log(video.playbackRate);});
+
+var slower = document.querySelector("#slower"); slower.addEventListener("click", function () {video.playbackRate *= 0.9;
+console.log(video.playbackRate);});
+
+mute1.addEventListener("click", function () {
+video.muted = !video.muted; if (video.muted) {mute1.textContent = "Unmute";} 
+else {mute1.textContent = "Mute";}});
+
+var skip = document.querySelector("#skip");
+skip.addEventListener("click", function () {if (video.currentTime + 10 > video.duration){video.currentTime = 0;} else {video.currentTime += 10;} console.log(video.currentTime);});
+
+slider.addEventListener("input", function () {video.volume = slider.value / 100; volume_Display.textContent = slider.value + "%";});
 
 
-document.querySelector("#pause").addEventListener("click", function () {
-    video.pause();});
 
-
-document.querySelector("#slower").addEventListener("click", function () {
-    video.playbackRate = video.playbackRate * 0.9;
-    console.log(video.playbackRate);});
-
-
-document.querySelector("#faster").addEventListener("click", function () {
-    video.playbackRate = video.playbackRate / 0.9;
-    console.log(video.playbackRate);
-});
-
-document.querySelector("#skip").addEventListener("click", function () {
-    if (video.currentTime + 10 > video.duration) {
-        video.currentTime = 0;
-    } else {
-        video.currentTime = video.currentTime + 10;}
-
-    console.log(video.currentTime);});
-
-mute.addEventListener("click", function () {
-    if (video.muted) {
-        video.muted = false;
-        mute.textContent = "Mute";
-    } else {
-        video.muted = true;
-        mute.textContent = "Unmute";}});
-
-
-slider.addEventListener("input", function () {
-    video.volume = slider.value / 100;
-    volume.textContent = slider.value + "%";});
-
-
-document.querySelector("#vintage").addEventListener("click", function () {
-    video.classList.add("oldSchool");});
-
-
-document.querySelector("#orig").addEventListener("click", function () {
-    video.classList.remove("oldSchool");});
