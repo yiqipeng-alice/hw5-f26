@@ -34,8 +34,7 @@ var slower = document.querySelector("#slower"); slower.addEventListener("click",
 console.log(video.playbackRate);});
 vintage.addEventListener("click", function () {video.classList.add("oldSchool");});
 
-mute1.addEventListener("click", function () {
-video.muted = !video.muted; if (video.muted) {mute1.textContent = "Unmute";} 
+mute1.addEventListener("click", function () {video.muted = !video.muted; if (video.muted) {mute1.textContent = "Unmute";} 
 else {mute1.textContent = "Mute";}});
 
 var skip = document.querySelector("#skip");
