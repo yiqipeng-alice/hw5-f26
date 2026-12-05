@@ -9,7 +9,7 @@ window.addEventListener("load", function() {
 // 	console.log("Play Video");
 // });
 
-const video = document.querySelector("#player1");
+video = document.querySelector("#player1");
 const slider = document.querySelector("#slider");
 const volume = document.querySelector("#volume");
 const mute = document.querySelector("#mute");
